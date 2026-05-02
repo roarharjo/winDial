@@ -1,5 +1,22 @@
+# PlatformIO
 .pio/
+.vscode/
+
+# Secrets (WiFi credentials, API keys)
 include/secrets.h
+
+# Build artifacts
 *.bin
 *.elf
-.vscode/
+*.map
+
+# Reference material (not part of project)
+temp_*/
+demo.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/
