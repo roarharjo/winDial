@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(pio run:*)"
+      "Bash(pio run:*)",
+      "Bash(powershell:*)",
+      "Bash(ls -d \"/c/Users/roarh/Documents/code/winDail\"/*/)",
+      "Bash(find \"/c/Users/roarh/Documents/code/winDail/temp_\"* -maxdepth 1 -type f)"
     ]
   }
 }

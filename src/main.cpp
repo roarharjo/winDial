@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include <lvgl.h>
-#include "tusb.h"
 #include "display.h"
 #include "encoder.h"
 #include "i2c_bus.h"
@@ -59,7 +58,7 @@ void setup() {
     last_enc = encoder_get_count();  // sync to prevent phantom burst on boot
     i2c_init();              // Wire.begin(11, 12) — shared bus
     haptic_init();           // DRV2605 probe, LRA, library 6
-    usb_init();              // TinyUSB descriptors + start
+    usb_init();              // USB HID mouse via Arduino TinyUSB
     wifi_init();             // non-blocking WiFi.begin
     ntp_init();              // configTzTime for Europe/Oslo
 
@@ -70,10 +69,9 @@ void setup() {
 // Target: ≤5 ms per iteration steady state.
 
 void loop() {
-    tud_task();              // 1. TinyUSB device events — never skip
-    wifi_check();            // 2. Reconnect if dropped (5s debounce)
-    process_encoder();       // 3. HID send + haptic + display update
-    display_update_state();  // 4. Timeouts: active fade → idle
-    display_render();        // 5. lv_refr_now() if dirty AND ≥33ms
-    lv_timer_handler();      // 6. LVGL internal tick
+    wifi_check();            // 1. Reconnect if dropped (5s debounce)
+    process_encoder();       // 2. HID send + haptic + display update
+    display_update_state();  // 3. Timeouts: active fade → idle
+    display_render();        // 4. lv_refr_now() if dirty AND ≥33ms
+    lv_timer_handler();      // 5. LVGL internal tick
 }

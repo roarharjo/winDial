@@ -365,6 +365,10 @@ void display_build_screen() {
     lv_obj_add_flag(bar_obj, LV_OBJ_FLAG_HIDDEN);
 
     lv_screen_load(scr);
+
+    // Force initial render so the screen isn't random noise
+    lv_timer_handler();
+    lv_refr_now(lvgl_disp);
     render_dirty = true;
 }
 
