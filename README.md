@@ -21,7 +21,7 @@ The encoder fires scroll events over USB HID as a standard mouse wheel. Every OS
 - **Touch:** CST816T capacitive (reserved for Phase 2)
 - **Connectivity:** WiFi for NTP clock sync
 
-Based on the [Waveshare ESP32-S3-Touch-LCD-1.28](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.28) knob form factor.
+Based on the [Waveshare ESP32-S3 Knob Touch LCD 1.8"](https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm).
 
 ## Building
 
